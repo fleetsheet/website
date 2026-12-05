@@ -445,7 +445,7 @@ export const webMobile = {
   },
   devices: {
     url: 'app.runfleet.com',
-    greeting: '欢迎，John S.',
+    greeting: '欢迎回来',
     scope: '资产组合 · 14 个站点',
     stats: [
       { label: '未完成工单', value: '128' },
