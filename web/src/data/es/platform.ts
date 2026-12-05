@@ -525,7 +525,7 @@ export const webMobile = {
   },
   devices: {
     url: 'app.runfleet.com',
-    greeting: 'Bienvenido, John S.',
+    greeting: 'Bienvenido de nuevo',
     scope: 'Cartera · 14 sedes',
     stats: [
       { label: 'Órdenes abiertas', value: '128' },

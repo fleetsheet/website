@@ -5235,7 +5235,7 @@ export const industries: Record<IndustryPageId, CategoryPageContent> = {
           visual: {
             kind: 'asset',
             title: 'ملف المستأجر',
-            name: 'الطابق 14 · Northwind Ltd',
+            name: 'الطابق 14 · مستأجر مكاتب',
             location: 'Tower B',
             status: 'مشغول',
             facts: [

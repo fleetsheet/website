@@ -93,7 +93,7 @@ _توفر لوحة معلومات العمليات الفورية في Fleet ر�
 
 تستبدل Fleet جداول البيانات وتطبيقات الخدمة المستقلة والموردين المنعزلين بسير عمل سحابي واحد. فتُبقي كل عقار يعمل وفق الجدول، وكل فريق منسجمًا، وكل أصل في أفضل حالاته.
 
-_(المصدر:_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf?utm_source=chatgpt.com)_،_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/?utm_source=chatgpt.com)_،_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech?utm_source=chatgpt.com)_)_
+_(المصدر:_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf)_،_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/)_،_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech)_)_
 
 ---
 

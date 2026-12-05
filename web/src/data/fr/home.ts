@@ -36,7 +36,7 @@ export const video = {
 }
 
 export const showcase = {
-  greeting: 'Bienvenue, John S.',
+  greeting: 'Bon retour',
   scope: 'Patrimoine · 14 sites',
   filters: ['Toutes les régions', '30 derniers jours'],
   stats: [

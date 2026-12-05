@@ -36,7 +36,7 @@ export const video = {
 }
 
 export const showcase = {
-  greeting: 'Bienvenido, John S.',
+  greeting: 'Bienvenido de nuevo',
   scope: 'Cartera · 14 ubicaciones',
   filters: ['Todas las regiones', 'Últimos 30 días'],
   stats: [

@@ -528,7 +528,7 @@ export const webMobile = {
   },
   devices: {
     url: 'app.runfleet.com',
-    greeting: 'Bienvenue, John S.',
+    greeting: 'Bon retour',
     scope: 'Portefeuille · 14 sites',
     stats: [
       { label: 'Interventions ouvertes', value: '128' },
