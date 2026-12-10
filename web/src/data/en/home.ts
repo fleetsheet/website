@@ -32,7 +32,7 @@ export const video = {
 }
 
 export const showcase = {
-  greeting: 'Welcome, John S.',
+  greeting: 'Welcome back',
   scope: 'Portfolio · 14 locations',
   filters: ['All regions', 'Last 30 days'],
   stats: [

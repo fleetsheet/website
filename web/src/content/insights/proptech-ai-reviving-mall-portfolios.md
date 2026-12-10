@@ -93,7 +93,7 @@ With proptech venture-capital still flowing (US$2.2 bn in global deals) and an i
 
 Fleet replaces spreadsheets, standalone service apps and siloed vendors with one cloud-based workflow. It keeps every property running on schedule, every team aligned and every asset optimised.
 
-_(Source:_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf?utm_source=chatgpt.com)_,_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/?utm_source=chatgpt.com)_,_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech?utm_source=chatgpt.com)_)_
+_(Source:_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf)_,_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/)_,_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech)_)_
 
 ---
 

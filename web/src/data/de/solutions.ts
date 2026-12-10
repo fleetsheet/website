@@ -5559,7 +5559,7 @@ export const industries: Record<IndustryPageId, CategoryPageContent> = {
           visual: {
             kind: 'asset',
             title: 'Mieterprofil',
-            name: 'Ebene 14 · Northwind Ltd',
+            name: 'Ebene 14 · Büromieter',
             location: 'Tower B',
             status: 'Vermietet',
             facts: [
