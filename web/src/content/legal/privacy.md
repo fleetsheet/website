@@ -1,8 +1,8 @@
 ---
-updatedAt: 2024-10-09
+updatedAt: 2026-12-10
 ---
 
-This policy was last updated on October 9, 2024
+This policy was last updated on December 10, 2026
 
 ## Introduction
 
@@ -65,6 +65,30 @@ At any stage you may request for us to share any non-anonymised information that
 By providing your e-mail through our website, you are agreeing to receive promotional e-mails, newsletters, and similar communications from us. You may opt out of receiving these e-mails from us by clicking on the opt-out or “unsubscribe” link included in the e-mails you receive. Please note that opt-out requests may take up to 5-10 business days to be effective. Your opt-out request will not apply to messages that you request or that are not promotional in nature. For example, we may contact you concerning your account or any correspondence you have made with us, even if you opt out of receiving unsolicited promotional e-mail messages.
 
 Note that under GDPR we are defined as the Data Controllers of your data, meaning that we have direct access to your content, and other information about you. We will ensure that high standards of security are used to prevent any third parties accessing your data without permission.
+
+## Connecting Fleet to an AI client
+
+When you connect an AI client to Fleet through the Model Context Protocol (MCP), Fleet authenticates your connection using OAuth with Clerk and checks your organization membership and permissions. Your organization must enable AI agent access. The integration is read-only and limits access according to your organization's enabled modules, your role, and the locations you are permitted to access.
+
+In response to your AI client's requests, Fleet returns permitted operational data, which may include work orders, preventive maintenance, assets, spaces, document records, vendors, and internal user information. This integration does not retrieve document file contents or download links, tenant or lease records, or structured user and vendor contact details. Operational records may contain personal information entered by users.
+
+### Sharing with your AI client
+
+Requested results are transmitted to the AI client you connect. Consult that provider's privacy policy and settings for how it processes and retains information it receives. Fleet's retention period for operational logs does not determine how long your AI provider retains returned data or conversation history.
+
+### Operational logging and retention
+
+Fleet records operational information about MCP requests, including organization, user and OAuth client identifiers, the tool requested, outcome, duration, and redacted tool arguments. Search and query text is redacted in tool-call logs. Fleet retains MCP operational logs for 90 days.
+
+Fleet does not use MCP data to train models or for analytics beyond operational logging.
+
+### Managing access and getting help
+
+Your organization can disable AI agent access in Fleet. Removing a user's organization membership or changing their role also changes the access available to their AI client. Access changes may take about a minute to take effect.
+
+Revoking an AI client's OAuth consent does not immediately invalidate access tokens already issued; those tokens can remain valid until expiry, for up to 24 hours. To stop access sooner, an authorized administrator can disable the organization's AI agent access or remove the user's membership.
+
+For integration support, contact Fleet at [www.runfleet.com/contact](/contact). For privacy questions, use the contact methods in Fleet's privacy policy.
 
 ## About This Policy
 
