@@ -20,20 +20,20 @@ const assetPhotos = [chiller, escalator, airHandler]
 ---
 
 <!-- Fleet MCP example: the assistant answers a repair-or-replace question on a laptop and a phone. -->
-<div class="mt-20 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
+<div class="mt-20 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
   <div class="flex max-w-[720px] flex-col items-start gap-4 lg:order-last">
     <h3 class="text-display-md text-cream">{example.title}</h3>
     <p class="text-fog text-base leading-[1.65] text-pretty">{example.description}</p>
   </div>
 
   <div
-    class="relative lg:w-[1040px] lg:pe-[200px] lg:pb-40 lg:[zoom:0.42] xl:[zoom:0.5]"
+    class="relative lg:w-[1000px] lg:pe-[140px] lg:pb-40 lg:[zoom:0.48] xl:[zoom:0.575]"
     aria-hidden="true"
   >
     <!-- Laptop -->
     <div class="relative max-w-[860px]">
       <div class="border-hairline rounded-t-[22px] border border-b-0 bg-black p-3 shadow-2xl sm:p-3.5">
-        <div class="flex overflow-hidden rounded-lg bg-white text-black">
+        <div class="flex overflow-hidden rounded-lg bg-white text-black lg:min-h-[520px]">
           <div class="bg-cream border-hairline-light text-slate-ink hidden w-[170px] shrink-0 flex-col gap-2.5 border-e px-3.5 py-[18px] text-xs md:flex">
             <div class="mb-2.5 flex gap-1.5">
               <span class="bg-status-open size-[9px] rounded-full"></span>
@@ -123,7 +123,7 @@ const assetPhotos = [chiller, escalator, airHandler]
       </div>
       <div class="bg-status-open -mx-4 h-[18px] rounded-b-[22px] sm:-mx-10 sm:h-[22px]"></div>
       <!-- Phone, tilted in 3D and overlapping the laptop's end edge where there is room. -->
-      <div class="phone-3d absolute start-[calc(100%-95px)] top-[150px] hidden w-[230px] rounded-[42px] border border-status-open bg-black p-2.5 lg:block">
+      <div class="phone-3d absolute start-[calc(100%-150px)] top-[150px] hidden w-[230px] rounded-[42px] border border-status-open bg-black p-2.5 lg:block">
         <div class="relative flex min-h-[490px] flex-col gap-2.5 overflow-hidden rounded-[33px] bg-white px-3.5 pt-10 pb-3.5 text-black">
           <span class="absolute start-1/2 top-2.5 h-[22px] w-20 -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2"></span>
           <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
@@ -170,9 +170,10 @@ const assetPhotos = [chiller, escalator, airHandler]
 </div>
 
 <style>
-  /* The phone from the email graphic: tilted, with a stepped edge for depth. */
+  /* The phone from the email graphic: tilted, with a stepped edge for depth.
+     Scaled to 1.1 / 1.15 so it keeps its size while the laptop grows 15%. */
   .phone-3d {
-    transform: rotateX(24deg) rotateY(-14deg) rotateZ(24deg) scale(1.1);
+    transform: rotateX(24deg) rotateY(-14deg) rotateZ(24deg) scale(0.957);
     transform-origin: 50% 50%;
     box-shadow:
       1px 1px 0 var(--color-status-open),
@@ -183,6 +184,6 @@ const assetPhotos = [chiller, escalator, airHandler]
   }
 
   :global([dir='rtl']) .phone-3d {
-    transform: rotateX(24deg) rotateY(14deg) rotateZ(-24deg) scale(1.1);
+    transform: rotateX(24deg) rotateY(14deg) rotateZ(-24deg) scale(0.957);
   }
 </style>

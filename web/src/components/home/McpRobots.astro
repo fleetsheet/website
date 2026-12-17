@@ -23,14 +23,14 @@ const robotPhotos = [floorScrubber, securityRobot, deliveryRobot]
 
 <!-- Fleet MCP example: the assistant checks which robots need service before the weekend. -->
 <section class="bg-black">
-  <Container class="grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-24 lg:grid-cols-2">
+  <Container class="grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
     <SectionHeader
       eyebrow={example.eyebrow}
       title={example.title}
       description={example.description}
     />
 
-    <div class="relative lg:order-first lg:w-[940px] lg:pe-[160px] lg:pb-10 lg:[zoom:0.46] xl:[zoom:0.56]">
+    <div class="relative lg:order-first lg:w-[914px] lg:pe-[154px] lg:pb-10 lg:[zoom:0.53] xl:[zoom:0.644]">
       <div class="relative z-[1] flex max-w-[760px] flex-col gap-5 rounded-3xl bg-white p-5 text-black shadow-2xl sm:p-10">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-slate-ink flex items-center gap-2.5 text-base font-medium sm:text-[19px]">
@@ -91,9 +91,9 @@ const robotPhotos = [floorScrubber, securityRobot, deliveryRobot]
       <Image
         src={floorScrubberCutout}
         alt=""
-        widths={[200, 400]}
-        sizes="200px"
-        class="pointer-events-none absolute end-0 bottom-0 z-[2] hidden h-auto w-[200px] drop-shadow-[0_28px_34px_rgba(0,0,0,0.5)] lg:block rtl:-scale-x-100"
+        widths={[174, 348]}
+        sizes="174px"
+        class="pointer-events-none absolute end-0 bottom-0 z-[2] hidden h-auto w-[174px] drop-shadow-[0_28px_34px_rgba(0,0,0,0.5)] lg:block rtl:-scale-x-100"
       />
     </div>
   </Container>
