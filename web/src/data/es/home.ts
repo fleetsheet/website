@@ -20,6 +20,8 @@ export const hero = {
     href: '/#ai',
   },
   title: 'Datos e inteligencia unificados para el sector inmobiliario',
+  // Word in the title shown in bold; must appear in the title exactly.
+  titleEmphasis: 'unificados',
   description:
     'Fleet es la plataforma de gestión inmobiliaria comercial diseñada para la estrategia, las operaciones y el mantenimiento: cada sede, activo y orden de trabajo en un solo lugar.',
   primaryAction: { label: 'Solicitar demo', href: '/contact' },

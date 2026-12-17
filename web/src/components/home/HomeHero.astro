@@ -9,6 +9,10 @@ import Check from '@lucide/astro/icons/check'
 const locale = getLocale(Astro.url)
 const content = getContent(locale)
 const { hero } = content.home
+// Show one word of the title in bold. If the word isn't in the title, the whole title stays plain.
+const emphasisAt = hero.title.indexOf(hero.titleEmphasis)
+const titleBefore = emphasisAt < 0 ? hero.title : hero.title.slice(0, emphasisAt)
+const titleAfter = emphasisAt < 0 ? '' : hero.title.slice(emphasisAt + hero.titleEmphasis.length)
 ---
 
 <!-- The signal field behind this hero sits on the page, so it also runs behind the product preview. -->
@@ -27,7 +31,11 @@ const { hero } = content.home
         →
       </span>
     </a>
-    <h1 class="text-display-xl text-cream max-w-[900px]">{hero.title}</h1>
+    <h1 class="text-display-xl text-cream max-w-[900px]">
+      {titleBefore}
+      {emphasisAt >= 0 && <strong class="font-semibold">{hero.titleEmphasis}</strong>}
+      {titleAfter}
+    </h1>
     <p class="text-lead text-fog max-w-[640px] text-pretty">{hero.description}</p>
     <div class="flex flex-wrap justify-center gap-3">
       <Button href={hero.primaryAction.href}>

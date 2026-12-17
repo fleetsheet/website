@@ -20,6 +20,8 @@ export const hero = {
     href: '/#ai',
   },
   title: 'Vereinte Daten und Intelligenz für Immobilien',
+  // Word in the title shown in bold; must appear in the title exactly.
+  titleEmphasis: 'Vereinte',
   description:
     'Fleet ist die Plattform für das Management von Gewerbeimmobilien, entwickelt für Strategie, Betrieb und Instandhaltung – jeder Standort, jede Anlage und jeder Arbeitsauftrag an einem Ort.',
   primaryAction: { label: 'Demo buchen', href: '/contact' },

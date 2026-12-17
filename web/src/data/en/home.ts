@@ -20,6 +20,8 @@ export const hero = {
     href: '/#ai',
   },
   title: 'Unified Data and Intelligence for Real Estate',
+  // Word in the title shown in bold; must appear in the title exactly.
+  titleEmphasis: 'Unified',
   description:
     'Fleet is the commercial real estate management platform purpose-built for strategy, operations, and maintenance — every site, asset, and work order in one place.',
   primaryAction: { label: 'Book a demo', href: '/contact' },

@@ -20,6 +20,8 @@ export const hero = {
     href: '/#ai',
   },
   title: 'بيانات وذكاء موحّدان للقطاع العقاري',
+  // Word in the title shown in bold; must appear in the title exactly.
+  titleEmphasis: 'موحّدان',
   description:
     'Fleet هي منصة إدارة العقارات التجارية المصممة خصيصًا للاستراتيجية والعمليات والصيانة، حيث تجد كل موقع وأصل وأمر عمل في مكان واحد.',
   primaryAction: { label: 'احجز عرضًا توضيحيًا', href: '/contact' },

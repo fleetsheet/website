@@ -19,6 +19,8 @@ export const hero = {
     href: '/#ai',
   },
   title: '为房地产打造统一的数据与智能',
+  // Word in the title shown in bold; must appear in the title exactly.
+  titleEmphasis: '统一',
   description:
     'Fleet 是专为战略、运营和维护打造的商业地产管理平台——所有物业、资产和工单，尽在一处。',
   primaryAction: { label: '预约演示', href: '/contact' },
