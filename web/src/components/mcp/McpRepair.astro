@@ -1,0 +1,151 @@
+---
+import McpChat from '@/components/mcp/McpChat.astro'
+import type { McpLabels, McpRepairExample } from '@/data/mcp-types'
+import Sparkles from '@lucide/astro/icons/sparkles'
+
+type Props = {
+  example: McpRepairExample
+  labels: McpLabels
+  assistant: string
+}
+
+const { example, labels, assistant } = Astro.props
+const { phone } = example
+const text = labels.repair
+---
+
+<!-- A laptop showing the assistant's answer, with a tilted phone over its corner on wide screens. -->
+<div class="relative lg:w-[1000px] lg:pe-[140px] lg:pb-56 lg:[zoom:0.45] xl:[zoom:0.54]">
+  <div class="relative max-w-[860px]">
+    <div class="border-hairline rounded-t-[22px] border border-b-0 bg-black p-3 shadow-2xl sm:p-3.5">
+      <div class="flex overflow-hidden rounded-lg bg-white text-black lg:min-h-[520px]">
+        <div class="bg-cream border-hairline-light text-slate-ink hidden w-[170px] shrink-0 flex-col gap-2.5 border-e px-3.5 py-[18px] text-xs md:flex">
+          <div class="mb-2.5 flex gap-1.5" aria-hidden="true">
+            <span class="bg-status-open size-[9px] rounded-full"></span>
+            <span class="bg-status-open size-[9px] rounded-full"></span>
+            <span class="bg-status-open size-[9px] rounded-full"></span>
+          </div>
+          {text.nav.map((item, index) => (
+            <span
+              class:list={[
+                'rounded-lg px-2.5',
+                index === 0 && 'bg-steel-mist py-2 font-medium text-black',
+              ]}
+            >
+              {item}
+            </span>
+          ))}
+          <span class="border-hairline-light mt-auto flex items-center gap-1.5 border-t px-2.5 pt-2.5 text-black">
+            <span class="bg-status-high size-[7px] rounded-full"></span>
+            {labels.eyebrow}
+          </span>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-3.5 p-4 sm:px-7 sm:py-[22px]">
+          <McpChat
+            assistant={assistant}
+            connected={labels.connected}
+            question={example.question}
+            source={example.source}
+            answer={example.answer}
+            size="sm"
+          />
+          <div class="overflow-x-auto">
+            <table class="w-full max-w-[560px] min-w-[440px] border-collapse text-sm">
+              <thead>
+                <tr class="text-slate-ink text-[10px] tracking-[0.08em] uppercase">
+                  {text.columns.map((column, index) => (
+                    <th class:list={['pb-2 font-medium', index < 2 ? 'text-start' : 'text-end']}>
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {example.rows.map((row) => (
+                  <tr class="border-hairline-light border-t">
+                    <td class="py-2.5 pe-3 font-medium">{row.name}</td>
+                    <td class="text-slate-ink py-2.5 pe-3">{row.site}</td>
+                    <td class="py-2.5 text-end">{row.count}</td>
+                    <td class="py-2.5 text-end">{row.cost}</td>
+                    <td class="py-2.5 text-end">
+                      <span
+                        class:list={[
+                          'inline-block rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-black',
+                          row.replace ? 'bg-status-high' : 'bg-steel-mist',
+                        ]}
+                      >
+                        {row.replace ? text.replace : text.repair}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-status-open -mx-4 h-[18px] rounded-b-[22px] sm:-mx-10 sm:h-[22px]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Phone, tilted in 3D over the laptop's bottom corner where there is room. -->
+    <div
+      class="mcp-phone border-status-open absolute start-[calc(100%-90px)] top-[270px] hidden w-[230px] rounded-[42px] border bg-black p-2.5 lg:block"
+      aria-hidden="true"
+    >
+      <div class="relative flex min-h-[490px] flex-col gap-2.5 overflow-hidden rounded-[33px] bg-white px-3.5 pt-10 pb-3.5 text-black">
+        <span class="absolute start-1/2 top-2.5 h-[22px] w-20 -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2"></span>
+        <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
+          <Sparkles class="text-navy size-4" stroke-width={1.5} />
+          {assistant}
+        </span>
+        <p class="bg-navy text-cream max-w-[85%] self-end rounded-[16px_16px_4px_16px] px-3 py-2 text-xs leading-[1.4]">
+          {phone.question}
+        </p>
+        <p class="text-slate-ink font-mono text-[10px]">{phone.source}</p>
+        <div class="bg-cream border-hairline-light flex flex-col gap-2 rounded-[14px] border p-3">
+          <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
+            {text.phoneRepairs}
+            <span class="text-[15px] font-medium text-black">{phone.repairs}</span>
+          </p>
+          <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
+            {text.phoneQuote}
+            <span class="text-[15px] font-medium text-black">{phone.quote}</span>
+          </p>
+          <span class="bg-cream-deep h-1.5 overflow-hidden rounded-full">
+            <span class="bg-status-high block h-full" style={`width: ${phone.progress}%`}></span>
+          </span>
+          <p class="text-slate-ink text-[11px]">
+            {text.progressNote.replace('{percent}', String(phone.progress))}
+          </p>
+        </div>
+        <div class="bg-navy flex flex-col items-start gap-2 rounded-[14px] p-3">
+          <span class="bg-status-high rounded-full px-2.5 py-0.5 text-[11px] font-medium text-black">
+            {text.recommendation}
+          </span>
+          <p class="text-cream text-xs leading-[1.45]">{phone.reason}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The phone from the launch graphics: tilted, with a stepped edge for depth. */
+  .mcp-phone {
+    transform: rotateX(24deg) rotateY(-14deg) rotateZ(24deg) scale(0.957);
+    transform-origin: 50% 50%;
+    box-shadow:
+      1px 1px 0 var(--color-status-open),
+      2px 3px 0 var(--color-steel-soft),
+      4px 5px 0 var(--color-steel),
+      5px 7px 0 var(--color-slate-ink),
+      30px 50px 60px rgb(0 0 0 / 0.55);
+  }
+
+  :global([dir='rtl']) .mcp-phone {
+    transform: rotateX(24deg) rotateY(14deg) rotateZ(-24deg) scale(0.957);
+  }
+</style>

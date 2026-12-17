@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Button from '@/components/ui/Button.astro'
 import Container from '@/components/ui/Container.astro'
 import CtaBanner from '@/components/ui/CtaBanner.astro'
@@ -159,6 +160,8 @@ const trustIcons =
 </section>
 
 <IndustriesIntegrate industries={industries} integrate={integrate} />
+
+<McpSection page={page === 'asset' ? 'assetManagement' : 'documentManagement'} />
 
 <FaqSection title={faq.title} items={faq.items} />
 

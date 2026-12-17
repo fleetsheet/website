@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Button from '@/components/ui/Button.astro'
 import Container from '@/components/ui/Container.astro'
 import CtaBanner from '@/components/ui/CtaBanner.astro'
@@ -169,6 +170,8 @@ const stepStyles = [
 </PageSection>
 
 <IndustriesIntegrate industries={industries} integrate={integrate} />
+
+<McpSection page="runnerAi" />
 
 <CtaBanner
   title={cta.title}

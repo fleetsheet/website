@@ -1,0 +1,63 @@
+---
+import Container from '@/components/ui/Container.astro'
+import McpDue from '@/components/mcp/McpDue.astro'
+import McpKpi from '@/components/mcp/McpKpi.astro'
+import McpRepair from '@/components/mcp/McpRepair.astro'
+import { getContent } from '@/data'
+import type { McpPageId } from '@/data/mcp-types'
+import { getLocale } from '@/i18n'
+
+type Props = {
+  page: McpPageId
+}
+
+const { page } = Astro.props
+const content = getContent(getLocale(Astro.url))
+const { labels } = content.mcp
+const examples = content.mcp.pages[page]
+// Same assistant name as the chat on the home page.
+const { assistant } = content.home.aiAgents.chat
+---
+
+<!-- Fleet MCP: one or two examples of the assistant answering a question for this page's topic. -->
+<section class="bg-black">
+  <Container class="flex flex-col gap-24 py-20">
+    {examples.map((example, index) => (
+      <div
+        class:list={[
+          'grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:gap-20',
+          index % 2 === 0
+            ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]'
+            : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]',
+        ]}
+      >
+        <!-- The graphic leads on the first example; a second example flips so they alternate. -->
+        <div
+          class:list={[
+            'flex max-w-[560px] flex-col items-start gap-4',
+            index % 2 === 0 && 'lg:order-last',
+          ]}
+        >
+          {index === 0 && (
+            <p class="eyebrow text-steel text-[11px] font-medium tracking-[0.08em]">
+              {labels.eyebrow}
+            </p>
+          )}
+          <h2 class="text-display-md text-cream">{example.title}</h2>
+          <p class="text-fog text-base leading-[1.65] text-pretty">{labels.description}</p>
+        </div>
+        <div class:list={['min-w-0', index % 2 === 1 && 'lg:flex lg:justify-end']}>
+          {example.kind === 'repair' && (
+            <McpRepair example={example} labels={labels} assistant={assistant} />
+          )}
+          {example.kind === 'kpi' && (
+            <McpKpi example={example} labels={labels} assistant={assistant} />
+          )}
+          {example.kind === 'due' && (
+            <McpDue example={example} labels={labels} assistant={assistant} />
+          )}
+        </div>
+      </div>
+    ))}
+  </Container>
+</section>

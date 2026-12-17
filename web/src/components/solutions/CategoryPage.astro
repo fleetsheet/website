@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import CapabilityTabs from '@/components/platform/CapabilityTabs.astro'
 import ChallengeCards from '@/components/platform/ChallengeCards.astro'
 import FaqSection from '@/components/platform/FaqSection.astro'
@@ -11,6 +12,7 @@ import Photo from '@/components/ui/Photo.astro'
 import SectionHeader from '@/components/ui/SectionHeader.astro'
 import { getContent } from '@/data'
 import type { CategoryIcon } from '@/data/en/solutions'
+import type { McpPageId } from '@/data/mcp-types'
 import { getLocale, localizePath } from '@/i18n'
 import type { PhotoId } from '@/photos'
 import { solutionPages, type SolutionPageId } from '@/solutions'
@@ -46,6 +48,10 @@ type Props = {
 }
 
 const { page } = Astro.props
+// Pages with Fleet MCP examples; vendors, fitness and vehicles have none.
+const mcpPages = new Set<string>(Object.keys(getContent(getLocale(Astro.url)).mcp.pages))
+const isMcpPage = (id: SolutionPageId): id is Extract<SolutionPageId, McpPageId> => mcpPages.has(id)
+const mcpPage = isMcpPage(page) ? page : undefined
 const locale = getLocale(Astro.url)
 const { categories, industries: industryContent, pages, shared } = getContent(locale).solutions
 const content = { ...categories, ...industryContent }
@@ -161,6 +167,8 @@ const heroPhoto = heroPhotos[page]
   tabs={capabilities.tabs}
   icons={capabilities.tabs.map((tab) => tabIcons[tab.icon])}
 />
+
+{mcpPage && <McpSection page={mcpPage} />}
 
 <PageSection containerClass="flex flex-col gap-24">
   {rows.map((row, index) => (

@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Badge from '@/components/ui/Badge.astro'
 import Button from '@/components/ui/Button.astro'
 import Container from '@/components/ui/Container.astro'
@@ -163,6 +164,8 @@ const filters: { key: IntegrationCategory | 'all'; label: string }[] = [
     ))}
   </ul>
 </PageSection>
+
+<McpSection page="integrations" />
 
 <section>
   <Container width="wide" class="py-16">
