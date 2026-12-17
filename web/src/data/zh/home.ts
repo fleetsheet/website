@@ -95,6 +95,92 @@ export const unifiedModel = {
   outputs: ['实时仪表板', '资产履历', '审计追踪', '预测分析'],
 }
 
+export const mcp = {
+  badge: '新功能 · Fleet MCP',
+  assistant: '您的 AI 助手',
+  connected: '已连接 Fleet',
+  repairReplace: {
+    title: '该换的设备，别再花钱修',
+    description:
+      'Fleet MCP 将您的资产组合连接到团队已在使用的 AI 助手。询问任意站点，Fleet 都会用实时数据回答。',
+    nav: ['设备成本', '站点表现', '本月计划维护'],
+    navFooter: 'Fleet MCP',
+    question: '哪些设备的维修成本最高？',
+    source: 'Fleet · 工单 + 设备成本，最近 90 天',
+    answer: '本季度三台设备占维修支出的 61%。Harbour Point 的冷水机组应当更换：',
+    columns: ['设备', '站点', '维修次数', '支出', '建议'],
+    rows: [
+      {
+        asset: '冷水机组 CH-2',
+        site: 'Harbour Point',
+        repairs: '6',
+        spend: '$18,400',
+        verdict: '更换',
+        replace: true,
+      },
+      {
+        asset: '自动扶梯 E-1',
+        site: 'Northgate Mall',
+        repairs: '4',
+        spend: '$9,750',
+        verdict: '维修',
+        replace: false,
+      },
+      {
+        asset: '空气处理机组 AHU-3',
+        site: 'Tower B',
+        repairs: '3',
+        spend: '$6,200',
+        verdict: '维修',
+        replace: false,
+      },
+    ],
+    phone: {
+      question: 'Harbour Point 的冷水机组应该维修还是更换？',
+      source: 'Fleet · 设备历史 CH-2',
+      repairsLabel: '最近 12 个月维修费用',
+      repairsValue: '$36,800',
+      quoteLabel: '更换报价',
+      quoteValue: '$62,000',
+      progress: 59,
+      progressNote: '维修费用已达更换成本的 59%',
+      recommendation: '建议：更换',
+      reason:
+        '按当前速度，维修费用约 4 个月后将超过更换成本。90 天内报修 6 次，都是同一个压缩机故障。',
+    },
+  },
+  robots: {
+    eyebrow: 'Fleet MCP',
+    title: '让每个站点平稳运转到周末',
+    description:
+      'Fleet 将维护、租赁、租户和收入连接到团队已在使用的 AI 助手，也包括在各站点负责清洁、巡逻和配送的机器人。',
+    question: '周末前有多少台机器人需要维护？如果不维护，哪些站点会受影响？',
+    source: 'Fleet · 机器人设备与维护计划',
+    answer: '周六前有 4 台机器人需要维护。如果不维护，将影响 3 个站点：',
+    columns: ['站点', '待维护机器人', '维护期限', '不维护的影响'],
+    rows: [
+      {
+        site: 'Northgate Mall',
+        robots: '2 台洗地机器人',
+        due: '周五到期',
+        impact: '夜间地面清洁停止',
+      },
+      {
+        site: 'Tower B',
+        robots: '1 台安保巡逻机器人',
+        due: '周四到期',
+        impact: '周末巡逻路线无人覆盖',
+      },
+      {
+        site: 'Harbour Point',
+        robots: '1 台配送机器人',
+        due: '周五到期',
+        impact: '包裹配送改由员工完成',
+      },
+    ],
+  },
+}
+
 export const platform = {
   eyebrow: '平台',
   title: '不只是又一款 CMMS，而是专为多站点房地产打造',
@@ -203,30 +289,30 @@ export const aiAgents = {
   chat: {
     assistant: 'RunnerAI',
     context: '实时数据 · 14 个地点',
-    question: '上季度哪些物业的暖通空调停机时间最长？造成了多少损失？',
+    question: '按当前出租率，计划维护在我们每个站点的收入中占多大比例？',
     answer: {
       lead: 'Harbour Point',
-      body: '以 46 小时的暖通空调停机时间居首，主要源于冷水机组 CH-02。所有物业的暖通空调停机成本合计',
-      cost: '$38,400',
-      tail: '（Q3），较 Q2 上升 18%。',
+      body: '占比最高：在 92% 的出租率下，计划维护占其月收入的 7.0%。所有 5 个站点合计占',
+      cost: '5.7%',
+      tail: '本月收入。',
     },
-    chartTitle: '各物业暖通空调停机时间 · Q3',
+    chartTitle: '计划维护占收入比例 · 本月',
     chartBadge: '已生成仪表板',
     stats: [
-      { label: '总时长（小时）', value: '112' },
-      { label: '成本', value: '$38.4k' },
-      { label: '较 Q2', value: '+18%', trend: 'up' },
+      { label: '出租率', value: '90%' },
+      { label: '月收入', value: '$1.62M' },
+      { label: '维护占比', value: '5.7%' },
     ],
     rows: [
-      { site: 'Harbour Point', hours: 46 },
-      { site: 'Tower B', hours: 28 },
-      { site: 'Northgate Mall', hours: 19 },
-      { site: 'Bayview Hotel', hours: 12 },
-      { site: 'Westport DC', hours: 7 },
+      { site: 'Harbour Point', value: 7.0, label: '7.0%' },
+      { site: 'Tower B', value: 5.8, label: '5.8%' },
+      { site: 'Northgate Mall', value: 5.1, label: '5.1%' },
+      { site: 'Bayview Hotel', value: 4.6, label: '4.6%' },
+      { site: 'Westport DC', value: 3.9, label: '3.9%' },
     ],
-    sources: '数据来源：86 张工单 · 14 项资产',
+    sources: '来源：租赁、收入和计划维护 · 5 个站点',
     action: '固定到仪表板',
-    followUps: ['按资产细分', '与去年对比', '涉及哪些供应商？'],
+    followUps: ['按单元类型细分', '与上季度比较', '主要由哪些工作造成？'],
     placeholder: '询问任意物业、资产或供应商…',
   },
 }

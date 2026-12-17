@@ -17,7 +17,7 @@ const content = getContent(locale)
 const { aiAgents } = content.home
 
 const { chat } = aiAgents
-const maxHours = Math.max(...chat.rows.map((row) => row.hours))
+const maxValue = Math.max(...chat.rows.map((row) => row.value))
 ---
 
 <PageSection
@@ -81,14 +81,7 @@ const maxHours = Math.max(...chat.rows.map((row) => row.hours))
                 {chat.stats.map((stat) => (
                   <div class="bg-cream-deep rounded-md p-2">
                     <p class="text-slate-ink">{stat.label}</p>
-                    <p
-                      class:list={[
-                        'mt-0.5 text-base font-medium',
-                        stat.trend === 'up' && 'text-status-urgent',
-                      ]}
-                    >
-                      {stat.value}
-                    </p>
+                    <p class="mt-0.5 text-base font-medium">{stat.value}</p>
                   </div>
                 ))}
               </div>
@@ -102,10 +95,10 @@ const maxHours = Math.max(...chat.rows.map((row) => row.hours))
                           'h-full rounded-[3px]',
                           index === 0 ? 'bg-status-high' : 'bg-steel',
                         ]}
-                        style={`width: ${Math.round((row.hours / maxHours) * 100)}%`}
+                        style={`width: ${Math.round((row.value / maxValue) * 100)}%`}
                       />
                     </div>
-                    <span class="w-7 text-end font-medium">{row.hours}</span>
+                    <span class="w-11 shrink-0 text-end font-medium">{row.label}</span>
                   </div>
                 ))}
               </div>
