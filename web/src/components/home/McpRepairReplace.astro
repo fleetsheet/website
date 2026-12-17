@@ -20,14 +20,14 @@ const assetPhotos = [chiller, escalator, airHandler]
 ---
 
 <!-- Fleet MCP example: the assistant answers a repair-or-replace question on a laptop and a phone. -->
-<div class="mt-20 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+<div class="mt-20 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-24">
   <div class="flex max-w-[720px] flex-col items-start gap-4 lg:order-last">
     <h3 class="text-display-md text-cream">{example.title}</h3>
     <p class="text-fog text-base leading-[1.65] text-pretty">{example.description}</p>
   </div>
 
   <div
-    class="relative lg:w-[1000px] lg:pe-[140px] lg:pb-40 lg:[zoom:0.48] xl:[zoom:0.575]"
+    class="relative lg:w-[1000px] lg:pe-[140px] lg:pb-56 lg:[zoom:0.48] xl:[zoom:0.575]"
     aria-hidden="true"
   >
     <!-- Laptop -->
@@ -123,7 +123,7 @@ const assetPhotos = [chiller, escalator, airHandler]
       </div>
       <div class="bg-status-open -mx-4 h-[18px] rounded-b-[22px] sm:-mx-10 sm:h-[22px]"></div>
       <!-- Phone, tilted in 3D and overlapping the laptop's end edge where there is room. -->
-      <div class="phone-3d absolute start-[calc(100%-150px)] top-[150px] hidden w-[230px] rounded-[42px] border border-status-open bg-black p-2.5 lg:block">
+      <div class="phone-3d absolute start-[calc(100%-90px)] top-[270px] hidden w-[230px] rounded-[42px] border border-status-open bg-black p-2.5 lg:block">
         <div class="relative flex min-h-[490px] flex-col gap-2.5 overflow-hidden rounded-[33px] bg-white px-3.5 pt-10 pb-3.5 text-black">
           <span class="absolute start-1/2 top-2.5 h-[22px] w-20 -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2"></span>
           <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
