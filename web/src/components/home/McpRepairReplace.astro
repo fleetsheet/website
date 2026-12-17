@@ -1,0 +1,189 @@
+---
+import { getContent } from '@/data'
+import airHandler from '@/assets/mcp/air-handler.jpg'
+import chiller from '@/assets/mcp/chiller.jpg'
+import escalator from '@/assets/mcp/escalator.jpg'
+import { getLocale } from '@/i18n'
+import Check from '@lucide/astro/icons/check'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import { Image } from 'astro:assets'
+
+const locale = getLocale(Astro.url)
+const { mcp, aiAgents } = getContent(locale).home
+// Same assistant name as the chat in the AI agents section.
+const assistant = aiAgents.chat.assistant
+const example = mcp.repairReplace
+const { phone } = example
+
+// Photos follow the order of the rows: chiller, escalator, air handler.
+const assetPhotos = [chiller, escalator, airHandler]
+---
+
+<!-- Fleet MCP example: the assistant answers a repair-or-replace question on a laptop and a phone. -->
+<div class="mt-20 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-24">
+  <div class="flex max-w-[720px] flex-col items-start gap-4 lg:order-last">
+    <h3 class="text-display-md text-cream">{example.title}</h3>
+    <p class="text-fog text-base leading-[1.65] text-pretty">{example.description}</p>
+  </div>
+
+  <div
+    class="relative lg:w-[1000px] lg:pe-[140px] lg:pb-56 lg:[zoom:0.48] xl:[zoom:0.575]"
+    aria-hidden="true"
+  >
+    <!-- Laptop -->
+    <div class="relative max-w-[860px]">
+      <div class="border-hairline rounded-t-[22px] border border-b-0 bg-black p-3 shadow-2xl sm:p-3.5">
+        <div class="flex overflow-hidden rounded-lg bg-white text-black lg:min-h-[520px]">
+          <div class="bg-cream border-hairline-light text-slate-ink hidden w-[170px] shrink-0 flex-col gap-2.5 border-e px-3.5 py-[18px] text-xs md:flex">
+            <div class="mb-2.5 flex gap-1.5">
+              <span class="bg-status-open size-[9px] rounded-full"></span>
+              <span class="bg-status-open size-[9px] rounded-full"></span>
+              <span class="bg-status-open size-[9px] rounded-full"></span>
+            </div>
+            {example.nav.map((item, index) => (
+              <span
+                class:list={[
+                  'rounded-lg px-2.5',
+                  index === 0 ? 'bg-steel-mist py-2 font-medium text-black' : '',
+                ]}
+              >
+                {item}
+              </span>
+            ))}
+            <span class="border-hairline-light mt-auto flex items-center gap-1.5 border-t px-2.5 pt-2.5 text-black">
+              <span class="bg-status-high size-[7px] rounded-full"></span>
+              {example.navFooter}
+            </span>
+          </div>
+          <div class="flex min-w-0 flex-1 flex-col gap-3.5 p-4 sm:px-7 sm:py-[22px]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
+                <Sparkles class="text-navy size-[18px]" stroke-width={1.5} />
+                {assistant}
+              </span>
+              <span class="bg-cream border-hairline-light flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium">
+                <span class="bg-status-high size-2 rounded-full"></span>
+                {mcp.connected}
+              </span>
+            </div>
+            <p class="bg-navy text-cream max-w-[85%] self-end rounded-[18px_18px_4px_18px] px-5 py-3.5 text-[15px] leading-[1.4]">
+              {example.question}
+            </p>
+            <p class="text-slate-ink flex items-center gap-2 font-mono text-xs">
+              <Check class="size-[15px] shrink-0" stroke-width={1.5} />
+              {example.source}
+            </p>
+            <p class="max-w-[540px] text-[15px] leading-[1.45]">{example.answer}</p>
+            <div class="overflow-x-auto">
+              <table class="w-full max-w-[560px] min-w-[460px] border-collapse text-sm">
+                <thead>
+                  <tr class="text-slate-ink text-[10px] tracking-[0.08em] uppercase">
+                    {example.columns.map((column, index) => (
+                      <th class:list={['pb-2 font-medium', index < 2 ? 'text-start' : 'text-end']}>
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {example.rows.map((row, index) => (
+                    <tr class="border-hairline-light border-t">
+                      <td class="py-2 pe-3 font-medium">
+                        <span class="flex items-center gap-2.5">
+                          <Image
+                            src={assetPhotos[index] ?? chiller}
+                            alt=""
+                            width={76}
+                            height={76}
+                            class="border-hairline-light size-[38px] shrink-0 rounded-lg border bg-white object-cover"
+                          />
+                          {row.asset}
+                        </span>
+                      </td>
+                      <td class="text-slate-ink py-2 pe-3">{row.site}</td>
+                      <td class="py-2 text-end">{row.repairs}</td>
+                      <td class="py-2 text-end">{row.spend}</td>
+                      <td class="py-2 text-end">
+                        <span
+                          class:list={[
+                            'inline-block rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-black',
+                            row.replace ? 'bg-status-high' : 'bg-steel-mist',
+                          ]}
+                        >
+                          {row.verdict}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-status-open -mx-4 h-[18px] rounded-b-[22px] sm:-mx-10 sm:h-[22px]"></div>
+      <!-- Phone, tilted in 3D and overlapping the laptop's end edge where there is room. -->
+      <div class="phone-3d absolute start-[calc(100%-90px)] top-[270px] hidden w-[230px] rounded-[42px] border border-status-open bg-black p-2.5 lg:block">
+        <div class="relative flex min-h-[490px] flex-col gap-2.5 overflow-hidden rounded-[33px] bg-white px-3.5 pt-10 pb-3.5 text-black">
+          <span class="absolute start-1/2 top-2.5 h-[22px] w-20 -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2"></span>
+          <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
+            <Sparkles class="text-navy size-4" stroke-width={1.5} />
+            {assistant}
+          </span>
+          <p class="bg-navy text-cream max-w-[85%] self-end rounded-[16px_16px_4px_16px] px-3 py-2 text-xs leading-[1.4]">
+            {phone.question}
+          </p>
+          <p class="text-slate-ink flex items-center gap-2 font-mono text-[10px]">
+            <Image
+              src={chiller}
+              alt=""
+              width={60}
+              height={60}
+              class="border-hairline-light size-[30px] shrink-0 rounded-md border bg-white object-cover"
+            />
+            {phone.source}
+          </p>
+          <div class="bg-cream border-hairline-light flex flex-col gap-2 rounded-[14px] border p-3">
+            <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
+              {phone.repairsLabel}
+              <span class="text-[15px] font-medium text-black">{phone.repairsValue}</span>
+            </p>
+            <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
+              {phone.quoteLabel}
+              <span class="text-[15px] font-medium text-black">{phone.quoteValue}</span>
+            </p>
+            <span class="bg-cream-deep h-1.5 overflow-hidden rounded-full">
+              <span class="bg-status-high block h-full" style={`width: ${phone.progress}%`}></span>
+            </span>
+            <p class="text-slate-ink text-[11px]">{phone.progressNote}</p>
+          </div>
+          <div class="bg-navy flex flex-col items-start gap-2 rounded-[14px] p-3">
+            <span class="bg-status-high rounded-full px-2.5 py-0.5 text-[11px] font-medium text-black">
+              {phone.recommendation}
+            </span>
+            <p class="text-cream text-xs leading-[1.45]">{phone.reason}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The phone from the email graphic: tilted, with a stepped edge for depth.
+     Scaled to 1.1 / 1.15 so it keeps its size while the laptop grows 15%. */
+  .phone-3d {
+    transform: rotateX(24deg) rotateY(-14deg) rotateZ(24deg) scale(0.957);
+    transform-origin: 50% 50%;
+    box-shadow:
+      1px 1px 0 var(--color-status-open),
+      2px 3px 0 var(--color-steel-soft),
+      4px 5px 0 var(--color-steel),
+      5px 7px 0 var(--color-slate-ink),
+      30px 50px 60px rgb(0 0 0 / 0.55);
+  }
+
+  :global([dir='rtl']) .phone-3d {
+    transform: rotateX(24deg) rotateY(14deg) rotateZ(-24deg) scale(0.957);
+  }
+</style>

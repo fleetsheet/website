@@ -97,6 +97,93 @@ export const unifiedModel = {
   outputs: ['Live dashboards', 'Asset history', 'Audit trail', 'Predictions'],
 }
 
+export const mcp = {
+  connected: 'Connected to Fleet',
+  repairReplace: {
+    title: 'Stop paying to fix what you should replace',
+    description:
+      'Fleet MCP connects your portfolio to the AI assistant your team already uses. Ask about any site, and Fleet answers with live data.',
+    nav: ['Asset costs', 'Site performance', 'PPM this month'],
+    navFooter: 'Fleet MCP',
+    question: 'Which assets cost us the most to keep fixing?',
+    source: 'Fleet · Work orders + asset costs, last 90 days',
+    answer:
+      'Three assets account for 61% of repair spend this quarter. The Harbour Point chiller is the one to replace:',
+    columns: ['Asset', 'Site', 'Repairs', 'Spend', 'Verdict'],
+    rows: [
+      {
+        asset: 'Chiller CH-2',
+        site: 'Harbour Point',
+        repairs: '6',
+        spend: '$18,400',
+        verdict: 'Replace',
+        replace: true,
+      },
+      {
+        asset: 'Escalator E-1',
+        site: 'Northgate Mall',
+        repairs: '4',
+        spend: '$9,750',
+        verdict: 'Repair',
+        replace: false,
+      },
+      {
+        asset: 'Air handler AHU-3',
+        site: 'Tower B',
+        repairs: '3',
+        spend: '$6,200',
+        verdict: 'Repair',
+        replace: false,
+      },
+    ],
+    phone: {
+      question: 'Should we repair or replace the chiller at Harbour Point?',
+      source: 'Fleet · Asset history CH-2',
+      repairsLabel: 'Repairs, last 12 months',
+      repairsValue: '$36,800',
+      quoteLabel: 'Replacement quote',
+      quoteValue: '$62,000',
+      progress: 59,
+      progressNote: 'Repairs have reached 59% of the replacement cost',
+      recommendation: 'Recommend: replace',
+      reason:
+        'At the current rate, repairs pass the replacement cost in about 4 months. 6 call-outs in 90 days, same compressor fault.',
+    },
+  },
+  robots: {
+    eyebrow: 'Fleet MCP',
+    title: 'Keep every site running into the weekend',
+    description:
+      'Fleet connects maintenance, leasing, tenants and revenue to the AI assistant your team already uses, including the robots that clean, patrol and deliver across your sites.',
+    question:
+      'How many robots need maintenance before the weekend? Which sites will be affected if the robots are not serviced?',
+    source: 'Fleet · Robot fleet and service schedule',
+    answer:
+      "4 robots are due for service before Saturday. If they aren't serviced, 3 sites are affected:",
+    columns: ['Site', 'Robots due', 'Service by', 'If not serviced'],
+    rows: [
+      {
+        site: 'Northgate Mall',
+        robots: '2 floor scrubbers',
+        due: 'Due Fri',
+        impact: 'Overnight floor cleaning stops',
+      },
+      {
+        site: 'Tower B',
+        robots: '1 security patrol robot',
+        due: 'Due Thu',
+        impact: 'Weekend patrol route goes uncovered',
+      },
+      {
+        site: 'Harbour Point',
+        robots: '1 delivery robot',
+        due: 'Due Fri',
+        impact: 'Parcel runs fall back to staff',
+      },
+    ],
+  },
+}
+
 export const platform = {
   eyebrow: 'The platform',
   title: 'Not Just Another CMMS. Built for Multi-Site Real Estate.',
@@ -212,30 +299,31 @@ export const aiAgents = {
   chat: {
     assistant: 'RunnerAI',
     context: 'Live data · 14 locations',
-    question: 'Which sites had the most HVAC downtime last quarter, and what did it cost us?',
+    question:
+      'Based on current occupancy, what share of revenue does scheduled maintenance take at each of our sites?',
     answer: {
       lead: 'Harbour Point',
-      body: 'led with 46 hours of HVAC downtime, mostly from chiller CH-02. Across all sites, HVAC downtime cost',
-      cost: '$38,400',
-      tail: 'in Q3, up 18% on Q2.',
+      body: 'is highest: at 92% occupancy, scheduled maintenance takes 7.0% of its monthly revenue. Across all 5 sites it takes',
+      cost: '5.7%',
+      tail: 'of revenue this month.',
     },
-    chartTitle: 'HVAC downtime by site · Q3',
+    chartTitle: 'Scheduled maintenance as a share of revenue · this month',
     chartBadge: 'Generated dashboard',
     stats: [
-      { label: 'Total hours', value: '112' },
-      { label: 'Cost', value: '$38.4k' },
-      { label: 'vs Q2', value: '+18%', trend: 'up' },
+      { label: 'Occupancy', value: '90%' },
+      { label: 'Monthly revenue', value: '$1.62M' },
+      { label: 'Maintenance share', value: '5.7%' },
     ],
     rows: [
-      { site: 'Harbour Point', hours: 46 },
-      { site: 'Tower B', hours: 28 },
-      { site: 'Northgate Mall', hours: 19 },
-      { site: 'Bayview Hotel', hours: 12 },
-      { site: 'Westport DC', hours: 7 },
+      { site: 'Harbour Point', value: 7.0, label: '7.0%' },
+      { site: 'Tower B', value: 5.8, label: '5.8%' },
+      { site: 'Northgate Mall', value: 5.1, label: '5.1%' },
+      { site: 'Bayview Hotel', value: 4.6, label: '4.6%' },
+      { site: 'Westport DC', value: 3.9, label: '3.9%' },
     ],
-    sources: 'Sources: 86 work orders · 14 assets',
+    sources: 'Sources: leasing, revenue and planned maintenance · 5 sites',
     action: 'Pin to dashboard',
-    followUps: ['Break down by asset', 'Compare to last year', 'Which vendors were involved?'],
+    followUps: ['Break down by unit type', 'Compare to last quarter', 'Which work is driving it?'],
     placeholder: 'Ask about any site, asset, or vendor…',
   },
 }

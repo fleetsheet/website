@@ -107,6 +107,92 @@ export const unifiedModel = {
   outputs: ['Tableaux de bord en direct', 'Historique des actifs', 'Piste d’audit', 'Prédictions'],
 }
 
+export const mcp = {
+  connected: 'Connecté à Fleet',
+  repairReplace: {
+    title: 'Arrêtez de payer pour réparer ce qu’il faut remplacer',
+    description:
+      'Fleet MCP relie votre portefeuille à l’assistant IA que votre équipe utilise déjà. Posez une question sur n’importe quel site, Fleet répond avec des données en direct.',
+    nav: ['Coûts des équipements', 'Performance des sites', 'Maintenance du mois'],
+    navFooter: 'Fleet MCP',
+    question: 'Quels équipements nous coûtent le plus en réparations ?',
+    source: 'Fleet · Ordres de travail + coûts des équipements, 90 derniers jours',
+    answer:
+      'Trois équipements représentent 61 % des dépenses de réparation ce trimestre. Le groupe froid de Harbour Point est celui à remplacer :',
+    columns: ['Équipement', 'Site', 'Réparations', 'Dépenses', 'Verdict'],
+    rows: [
+      {
+        asset: 'Groupe froid CH-2',
+        site: 'Harbour Point',
+        repairs: '6',
+        spend: '$18,400',
+        verdict: 'Remplacer',
+        replace: true,
+      },
+      {
+        asset: 'Escalator E-1',
+        site: 'Northgate Mall',
+        repairs: '4',
+        spend: '$9,750',
+        verdict: 'Réparer',
+        replace: false,
+      },
+      {
+        asset: 'Centrale de traitement d’air AHU-3',
+        site: 'Tower B',
+        repairs: '3',
+        spend: '$6,200',
+        verdict: 'Réparer',
+        replace: false,
+      },
+    ],
+    phone: {
+      question: 'Faut-il réparer ou remplacer le groupe froid de Harbour Point ?',
+      source: 'Fleet · Historique de l’équipement CH-2',
+      repairsLabel: 'Réparations, 12 derniers mois',
+      repairsValue: '$36,800',
+      quoteLabel: 'Devis de remplacement',
+      quoteValue: '$62,000',
+      progress: 59,
+      progressNote: 'Les réparations atteignent 59 % du coût de remplacement',
+      recommendation: 'Recommandation : remplacer',
+      reason:
+        'À ce rythme, les réparations dépasseront le coût de remplacement dans environ 4 mois. 6 interventions en 90 jours, toujours la même panne de compresseur.',
+    },
+  },
+  robots: {
+    eyebrow: 'Fleet MCP',
+    title: 'Tous vos sites tournent jusqu’au week-end',
+    description:
+      'Fleet relie maintenance, location, locataires et revenus à l’assistant IA que votre équipe utilise déjà, y compris les robots qui nettoient, patrouillent et livrent sur vos sites.',
+    question:
+      'Combien de robots doivent être entretenus avant le week-end ? Quels sites seront touchés s’ils ne le sont pas ?',
+    source: 'Fleet · Flotte de robots et calendrier d’entretien',
+    answer: '4 robots doivent être entretenus avant samedi. Sans entretien, 3 sites sont touchés :',
+    columns: ['Site', 'Robots concernés', 'Entretien avant', 'Sans entretien'],
+    rows: [
+      {
+        site: 'Northgate Mall',
+        robots: '2 autolaveuses',
+        due: 'Avant ven.',
+        impact: 'Le nettoyage des sols de nuit s’arrête',
+      },
+      {
+        site: 'Tower B',
+        robots: '1 robot de sécurité',
+        due: 'Avant jeu.',
+        impact: 'La ronde du week-end n’est plus couverte',
+      },
+      {
+        site: 'Harbour Point',
+        robots: '1 robot de livraison',
+        due: 'Avant ven.',
+        impact: 'Les livraisons de colis reviennent au personnel',
+      },
+    ],
+  },
+}
+
 export const platform = {
   eyebrow: 'La plateforme',
   title: 'Bien plus qu’une GMAO. Conçue pour l’immobilier multisite.',
@@ -232,33 +318,33 @@ export const aiAgents = {
     assistant: 'RunnerAI',
     context: 'Données en direct · 14 sites',
     question:
-      'Quels sites ont connu le plus d’arrêts CVC le trimestre dernier, et combien cela nous a-t-il coûté ?',
+      'Selon le taux d’occupation actuel, quelle part du chiffre d’affaires la maintenance planifiée représente-t-elle sur chacun de nos sites ?',
     answer: {
       lead: 'Harbour Point',
-      body: 'arrive en tête avec 46 heures d’arrêt CVC, principalement dues au groupe froid CH-02. Sur l’ensemble des sites, les arrêts CVC ont coûté',
-      cost: '$38,400',
-      tail: 'au T3, soit 18 % de plus qu’au T2.',
+      body: 'arrive en tête : à 92 % d’occupation, la maintenance planifiée absorbe 7,0 % de son chiffre d’affaires mensuel. Sur les 5 sites, elle représente',
+      cost: '5,7 %',
+      tail: 'du chiffre d’affaires ce mois-ci.',
     },
-    chartTitle: 'Arrêts CVC par site · T3',
+    chartTitle: 'Maintenance planifiée en part du chiffre d’affaires · ce mois-ci',
     chartBadge: 'Tableau de bord généré',
     stats: [
-      { label: 'Total heures', value: '112' },
-      { label: 'Coût', value: '$38.4k' },
-      { label: 'vs T2', value: '+18 %', trend: 'up' },
+      { label: 'Occupation', value: '90 %' },
+      { label: 'CA mensuel', value: '$1.62M' },
+      { label: 'Part maintenance', value: '5,7 %' },
     ],
     rows: [
-      { site: 'Harbour Point', hours: 46 },
-      { site: 'Tower B', hours: 28 },
-      { site: 'Northgate Mall', hours: 19 },
-      { site: 'Bayview Hotel', hours: 12 },
-      { site: 'Westport DC', hours: 7 },
+      { site: 'Harbour Point', value: 7.0, label: '7,0 %' },
+      { site: 'Tower B', value: 5.8, label: '5,8 %' },
+      { site: 'Northgate Mall', value: 5.1, label: '5,1 %' },
+      { site: 'Bayview Hotel', value: 4.6, label: '4,6 %' },
+      { site: 'Westport DC', value: 3.9, label: '3,9 %' },
     ],
-    sources: 'Sources : 86 bons de travail · 14 actifs',
+    sources: 'Sources : location, chiffre d’affaires et maintenance planifiée · 5 sites',
     action: 'Épingler au tableau de bord',
     followUps: [
-      'Détail par actif',
-      'Comparer à l’an dernier',
-      'Quels prestataires sont intervenus ?',
+      'Détailler par type de lot',
+      'Comparer au trimestre précédent',
+      'Quels travaux en sont la cause ?',
     ],
     placeholder: 'Posez une question sur un site, un actif ou un prestataire…',
   },

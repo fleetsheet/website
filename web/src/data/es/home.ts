@@ -107,6 +107,93 @@ export const unifiedModel = {
   outputs: ['Paneles en tiempo real', 'Historial de activos', 'Pista de auditoría', 'Predicciones'],
 }
 
+export const mcp = {
+  connected: 'Conectado a Fleet',
+  repairReplace: {
+    title: 'Deje de pagar por reparar lo que debería sustituir',
+    description:
+      'Fleet MCP conecta su cartera con el asistente de IA que su equipo ya usa. Pregunte por cualquier sitio y Fleet responde con datos en tiempo real.',
+    nav: ['Costes de activos', 'Rendimiento de sitios', 'Mantenimiento del mes'],
+    navFooter: 'Fleet MCP',
+    question: '¿Qué activos nos cuesta más seguir reparando?',
+    source: 'Fleet · Órdenes de trabajo + costes de activos, últimos 90 días',
+    answer:
+      'Tres activos suman el 61 % del gasto en reparaciones este trimestre. La enfriadora de Harbour Point es la que hay que sustituir:',
+    columns: ['Activo', 'Sitio', 'Reparaciones', 'Gasto', 'Veredicto'],
+    rows: [
+      {
+        asset: 'Enfriadora CH-2',
+        site: 'Harbour Point',
+        repairs: '6',
+        spend: '$18,400',
+        verdict: 'Sustituir',
+        replace: true,
+      },
+      {
+        asset: 'Escalera mecánica E-1',
+        site: 'Northgate Mall',
+        repairs: '4',
+        spend: '$9,750',
+        verdict: 'Reparar',
+        replace: false,
+      },
+      {
+        asset: 'Climatizadora AHU-3',
+        site: 'Tower B',
+        repairs: '3',
+        spend: '$6,200',
+        verdict: 'Reparar',
+        replace: false,
+      },
+    ],
+    phone: {
+      question: '¿Reparamos o sustituimos la enfriadora de Harbour Point?',
+      source: 'Fleet · Historial del activo CH-2',
+      repairsLabel: 'Reparaciones, últimos 12 meses',
+      repairsValue: '$36,800',
+      quoteLabel: 'Presupuesto de sustitución',
+      quoteValue: '$62,000',
+      progress: 59,
+      progressNote: 'Las reparaciones ya suman el 59 % del coste de sustitución',
+      recommendation: 'Recomendación: sustituir',
+      reason:
+        'A este ritmo, las reparaciones superarán el coste de sustitución en unos 4 meses. 6 avisos en 90 días, siempre la misma avería del compresor.',
+    },
+  },
+  robots: {
+    eyebrow: 'Fleet MCP',
+    title: 'Mantenga todos sus sitios en marcha hasta el fin de semana',
+    description:
+      'Fleet conecta mantenimiento, arrendamiento, inquilinos e ingresos con el asistente de IA que su equipo ya usa, incluidos los robots que limpian, patrullan y reparten en sus sitios.',
+    question:
+      '¿Cuántos robots necesitan mantenimiento antes del fin de semana? ¿Qué sitios se verán afectados si no se revisan?',
+    source: 'Fleet · Flota de robots y calendario de mantenimiento',
+    answer:
+      '4 robots deben revisarse antes del sábado. Si no se revisan, 3 sitios se ven afectados:',
+    columns: ['Sitio', 'Robots pendientes', 'Revisar antes de', 'Si no se revisan'],
+    rows: [
+      {
+        site: 'Northgate Mall',
+        robots: '2 fregadoras de suelos',
+        due: 'Vence vie.',
+        impact: 'Se detiene la limpieza nocturna de suelos',
+      },
+      {
+        site: 'Tower B',
+        robots: '1 robot de vigilancia',
+        due: 'Vence jue.',
+        impact: 'La ronda del fin de semana queda sin cubrir',
+      },
+      {
+        site: 'Harbour Point',
+        robots: '1 robot de reparto',
+        due: 'Vence vie.',
+        impact: 'Los repartos de paquetes vuelven al personal',
+      },
+    ],
+  },
+}
+
 export const platform = {
   eyebrow: 'La plataforma',
   title: 'No es un CMMS más. Diseñado para inmuebles multisede.',
@@ -237,33 +324,33 @@ export const aiAgents = {
     assistant: 'RunnerAI',
     context: 'Datos en tiempo real · 14 ubicaciones',
     question:
-      '¿Qué sedes tuvieron más tiempo de inactividad de HVAC el último trimestre y cuánto nos costó?',
+      'Con la ocupación actual, ¿qué porcentaje de los ingresos se lleva el mantenimiento programado en cada uno de nuestros sitios?',
     answer: {
       lead: 'Harbour Point',
-      body: 'encabezó la lista con 46 horas de inactividad de HVAC, sobre todo por la enfriadora CH-02. En todas las sedes, la inactividad de HVAC costó',
-      cost: '$38,400',
-      tail: 'en el T3, un 18 % más que en el T2.',
+      body: 'encabeza la lista: con un 92 % de ocupación, el mantenimiento programado se lleva el 7,0 % de sus ingresos mensuales. En los 5 sitios se lleva el',
+      cost: '5,7 %',
+      tail: 'de los ingresos este mes.',
     },
-    chartTitle: 'Inactividad de HVAC por sede · T3',
+    chartTitle: 'Mantenimiento programado como porcentaje de ingresos · este mes',
     chartBadge: 'Panel generado',
     stats: [
-      { label: 'Horas totales', value: '112' },
-      { label: 'Coste', value: '$38.4k' },
-      { label: 'vs T2', value: '+18 %', trend: 'up' },
+      { label: 'Ocupación', value: '90 %' },
+      { label: 'Ingresos mensuales', value: '$1.62M' },
+      { label: 'Peso del mantenimiento', value: '5,7 %' },
     ],
     rows: [
-      { site: 'Harbour Point', hours: 46 },
-      { site: 'Tower B', hours: 28 },
-      { site: 'Northgate Mall', hours: 19 },
-      { site: 'Bayview Hotel', hours: 12 },
-      { site: 'Westport DC', hours: 7 },
+      { site: 'Harbour Point', value: 7.0, label: '7,0 %' },
+      { site: 'Tower B', value: 5.8, label: '5,8 %' },
+      { site: 'Northgate Mall', value: 5.1, label: '5,1 %' },
+      { site: 'Bayview Hotel', value: 4.6, label: '4,6 %' },
+      { site: 'Westport DC', value: 3.9, label: '3,9 %' },
     ],
-    sources: 'Fuentes: 86 órdenes de trabajo · 14 activos',
+    sources: 'Fuentes: arrendamiento, ingresos y mantenimiento programado · 5 sitios',
     action: 'Fijar en el panel',
     followUps: [
-      'Desglosar por activo',
-      'Comparar con el año pasado',
-      '¿Qué proveedores intervinieron?',
+      'Desglosar por tipo de unidad',
+      'Comparar con el trimestre anterior',
+      '¿Qué trabajos lo impulsan?',
     ],
     placeholder: 'Pregunte por cualquier sede, activo o proveedor…',
   },

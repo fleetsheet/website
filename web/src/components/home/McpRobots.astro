@@ -1,0 +1,100 @@
+---
+import Container from '@/components/ui/Container.astro'
+import SectionHeader from '@/components/ui/SectionHeader.astro'
+import { getContent } from '@/data'
+import deliveryRobot from '@/assets/mcp/delivery-robot.jpg'
+import floorScrubberCutout from '@/assets/mcp/floor-scrubber-cutout.png'
+import floorScrubber from '@/assets/mcp/floor-scrubber.jpg'
+import securityRobot from '@/assets/mcp/security-robot.jpg'
+import { getLocale } from '@/i18n'
+import Check from '@lucide/astro/icons/check'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import { Image } from 'astro:assets'
+
+const locale = getLocale(Astro.url)
+const { mcp, aiAgents } = getContent(locale).home
+// Same assistant name as the chat in the AI agents section.
+const assistant = aiAgents.chat.assistant
+const example = mcp.robots
+
+// Photos follow the order of the rows: floor scrubber, security robot, delivery robot.
+const robotPhotos = [floorScrubber, securityRobot, deliveryRobot]
+---
+
+<!-- Fleet MCP example: the assistant checks which robots need service before the weekend. -->
+<section class="bg-black">
+  <Container class="grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <SectionHeader
+      eyebrow={example.eyebrow}
+      title={example.title}
+      description={example.description}
+    />
+
+    <div class="relative lg:order-first lg:w-[914px] lg:pe-[87px] lg:pb-10 lg:[zoom:0.53] xl:[zoom:0.644]">
+      <div class="relative z-[1] flex lg:max-w-none max-w-[760px] flex-col gap-5 rounded-3xl bg-white p-5 text-black shadow-2xl sm:p-10 lg:pe-[120px]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-slate-ink flex items-center gap-2.5 text-base font-medium sm:text-[19px]">
+            <Sparkles class="text-navy size-6" stroke-width={1.5} />
+            {assistant}
+          </span>
+          <span class="bg-cream border-hairline-light flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
+            <span class="bg-status-high size-2 rounded-full"></span>
+            {mcp.connected}
+          </span>
+        </div>
+        <p class="bg-navy text-cream max-w-[640px] self-end rounded-[22px_22px_6px_22px] px-5 py-4 text-base leading-[1.4] sm:px-6 sm:text-xl">
+          {example.question}
+        </p>
+        <p class="text-slate-ink flex items-center gap-2.5 font-mono text-sm">
+          <Check class="size-5 shrink-0" stroke-width={1.5} />
+          {example.source}
+        </p>
+        <p class="text-base leading-[1.45] sm:text-xl">{example.answer}</p>
+
+        <div class="flex flex-col">
+          <div class="text-slate-ink hidden grid-cols-[0.9fr_1.4fr_auto_1.4fr] gap-4 pb-3 text-xs font-medium tracking-[0.08em] uppercase md:grid">
+            {example.columns.map((column) => (
+              <span>{column}</span>
+            ))}
+          </div>
+          {example.rows.map((row, index) => (
+            <div class="border-hairline-light grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-t py-3.5 md:grid-cols-[0.9fr_1.4fr_auto_1.4fr] md:gap-4">
+              <span class="font-medium md:text-[17px]">{row.site}</span>
+              <span class="justify-self-end md:hidden">
+                <span class="bg-status-high rounded-full px-3 py-1 text-sm font-medium whitespace-nowrap text-black">
+                  {row.due}
+                </span>
+              </span>
+              <span class="col-span-2 flex items-center gap-3 md:col-span-1 md:text-[17px]">
+                <Image
+                  src={robotPhotos[index] ?? floorScrubber}
+                  alt=""
+                  width={112}
+                  height={112}
+                  class="border-hairline-light size-12 shrink-0 rounded-[10px] border bg-white object-cover md:size-14"
+                />
+                {row.robots}
+              </span>
+              <span class="hidden md:block">
+                <span class="bg-status-high rounded-full px-3.5 py-1 text-[15px] font-medium whitespace-nowrap text-black">
+                  {row.due}
+                </span>
+              </span>
+              <span class="text-slate-ink col-span-2 text-sm md:col-span-1 md:text-[17px]">
+                {row.impact}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <Image
+        src={floorScrubberCutout}
+        alt=""
+        widths={[174, 348]}
+        sizes="174px"
+        class="pointer-events-none absolute end-0 bottom-0 z-[2] hidden h-auto w-[174px] drop-shadow-[0_28px_34px_rgba(0,0,0,0.5)] lg:block rtl:-scale-x-100"
+      />
+    </div>
+  </Container>
+</section>

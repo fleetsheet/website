@@ -103,6 +103,93 @@ export const unifiedModel = {
   outputs: ['Live-Dashboards', 'Anlagenhistorie', 'Prüfpfad', 'Prognosen'],
 }
 
+export const mcp = {
+  connected: 'Mit Fleet verbunden',
+  repairReplace: {
+    title: 'Hören Sie auf, für Reparaturen zu zahlen, wo ein Austausch fällig ist',
+    description:
+      'Fleet MCP verbindet Ihr Portfolio mit dem KI-Assistenten, den Ihr Team bereits nutzt. Fragen Sie nach einem beliebigen Standort, und Fleet antwortet mit Live-Daten.',
+    nav: ['Anlagenkosten', 'Standortleistung', 'Wartung diesen Monat'],
+    navFooter: 'Fleet MCP',
+    question: 'Welche Anlagen kosten uns am meisten an Reparaturen?',
+    source: 'Fleet · Arbeitsaufträge + Anlagenkosten, letzte 90 Tage',
+    answer:
+      'Drei Anlagen machen 61 % der Reparaturkosten in diesem Quartal aus. Die Kältemaschine in Harbour Point sollte ersetzt werden:',
+    columns: ['Anlage', 'Standort', 'Reparaturen', 'Kosten', 'Empfehlung'],
+    rows: [
+      {
+        asset: 'Kältemaschine CH-2',
+        site: 'Harbour Point',
+        repairs: '6',
+        spend: '$18,400',
+        verdict: 'Ersetzen',
+        replace: true,
+      },
+      {
+        asset: 'Rolltreppe E-1',
+        site: 'Northgate Mall',
+        repairs: '4',
+        spend: '$9,750',
+        verdict: 'Reparieren',
+        replace: false,
+      },
+      {
+        asset: 'Lüftungsgerät AHU-3',
+        site: 'Tower B',
+        repairs: '3',
+        spend: '$6,200',
+        verdict: 'Reparieren',
+        replace: false,
+      },
+    ],
+    phone: {
+      question: 'Sollen wir die Kältemaschine in Harbour Point reparieren oder ersetzen?',
+      source: 'Fleet · Anlagenhistorie CH-2',
+      repairsLabel: 'Reparaturen, letzte 12 Monate',
+      repairsValue: '$36,800',
+      quoteLabel: 'Angebot für Ersatz',
+      quoteValue: '$62,000',
+      progress: 59,
+      progressNote: 'Die Reparaturen haben 59 % der Ersatzkosten erreicht',
+      recommendation: 'Empfehlung: ersetzen',
+      reason:
+        'Beim aktuellen Tempo übersteigen die Reparaturen die Ersatzkosten in etwa 4 Monaten. 6 Einsätze in 90 Tagen, immer derselbe Verdichterfehler.',
+    },
+  },
+  robots: {
+    eyebrow: 'Fleet MCP',
+    title: 'Alle Standorte laufen bis ins Wochenende',
+    description:
+      'Fleet verbindet Instandhaltung, Vermietung, Mieter und Umsatz mit dem KI-Assistenten, den Ihr Team bereits nutzt, einschließlich der Roboter, die an Ihren Standorten reinigen, patrouillieren und liefern.',
+    question:
+      'Wie viele Roboter brauchen vor dem Wochenende eine Wartung? Welche Standorte sind betroffen, wenn sie nicht gewartet werden?',
+    source: 'Fleet · Roboterflotte und Wartungsplan',
+    answer:
+      '4 Roboter müssen vor Samstag gewartet werden. Ohne Wartung sind 3 Standorte betroffen:',
+    columns: ['Standort', 'Fällige Roboter', 'Wartung bis', 'Ohne Wartung'],
+    rows: [
+      {
+        site: 'Northgate Mall',
+        robots: '2 Bodenreinigungsroboter',
+        due: 'Fällig Fr.',
+        impact: 'Die nächtliche Bodenreinigung fällt aus',
+      },
+      {
+        site: 'Tower B',
+        robots: '1 Sicherheitsroboter',
+        due: 'Fällig Do.',
+        impact: 'Die Wochenend-Patrouille bleibt unbesetzt',
+      },
+      {
+        site: 'Harbour Point',
+        robots: '1 Lieferroboter',
+        due: 'Fällig Fr.',
+        impact: 'Paketfahrten übernimmt wieder das Personal',
+      },
+    ],
+  },
+}
+
 export const platform = {
   eyebrow: 'Die Plattform',
   title: 'Nicht einfach ein weiteres CMMS. Gebaut für Immobilien mit vielen Standorten.',
@@ -224,33 +311,33 @@ export const aiAgents = {
     assistant: 'RunnerAI',
     context: 'Live-Daten · 14 Standorte',
     question:
-      'Welche Standorte hatten im letzten Quartal die meisten HLK-Ausfallzeiten, und was hat uns das gekostet?',
+      'Welchen Anteil am Umsatz macht die geplante Instandhaltung bei aktueller Belegung an jedem unserer Standorte aus?',
     answer: {
       lead: 'Harbour Point',
-      body: 'lag mit 46 Stunden HLK-Ausfall vorn, überwiegend durch die Kältemaschine CH-02. Über alle Standorte hinweg kostete der HLK-Ausfall',
-      cost: '$38,400',
-      tail: 'im Q3, 18 % mehr als im Q2.',
+      body: 'liegt vorn: Bei 92 % Belegung beansprucht die geplante Instandhaltung 7,0 % des Monatsumsatzes. Über alle 5 Standorte sind es',
+      cost: '5,7 %',
+      tail: 'des Umsatzes in diesem Monat.',
     },
-    chartTitle: 'HLK-Ausfallzeit nach Standort · Q3',
+    chartTitle: 'Geplante Instandhaltung als Anteil am Umsatz · dieser Monat',
     chartBadge: 'Generiertes Dashboard',
     stats: [
-      { label: 'Stunden gesamt', value: '112' },
-      { label: 'Kosten', value: '$38.4k' },
-      { label: 'ggü. Q2', value: '+18 %', trend: 'up' },
+      { label: 'Belegung', value: '90 %' },
+      { label: 'Monatsumsatz', value: '$1.62M' },
+      { label: 'Anteil Instandhaltung', value: '5,7 %' },
     ],
     rows: [
-      { site: 'Harbour Point', hours: 46 },
-      { site: 'Tower B', hours: 28 },
-      { site: 'Northgate Mall', hours: 19 },
-      { site: 'Bayview Hotel', hours: 12 },
-      { site: 'Westport DC', hours: 7 },
+      { site: 'Harbour Point', value: 7.0, label: '7,0 %' },
+      { site: 'Tower B', value: 5.8, label: '5,8 %' },
+      { site: 'Northgate Mall', value: 5.1, label: '5,1 %' },
+      { site: 'Bayview Hotel', value: 4.6, label: '4,6 %' },
+      { site: 'Westport DC', value: 3.9, label: '3,9 %' },
     ],
-    sources: 'Quellen: 86 Arbeitsaufträge · 14 Anlagen',
+    sources: 'Quellen: Vermietung, Umsatz und geplante Instandhaltung · 5 Standorte',
     action: 'An Dashboard anheften',
     followUps: [
-      'Nach Anlage aufschlüsseln',
-      'Mit dem Vorjahr vergleichen',
-      'Welche Dienstleister waren beteiligt?',
+      'Nach Einheitentyp aufschlüsseln',
+      'Mit dem Vorquartal vergleichen',
+      'Welche Arbeiten treiben das?',
     ],
     placeholder: 'Fragen Sie nach einem Standort, einer Anlage oder einem Dienstleister…',
   },
