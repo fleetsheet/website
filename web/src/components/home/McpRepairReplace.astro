@@ -9,7 +9,9 @@ import Sparkles from '@lucide/astro/icons/sparkles'
 import { Image } from 'astro:assets'
 
 const locale = getLocale(Astro.url)
-const { mcp } = getContent(locale).home
+const { mcp, aiAgents } = getContent(locale).home
+// Same assistant name as the chat in the AI agents section.
+const assistant = aiAgents.chat.assistant
 const example = mcp.repairReplace
 const { phone } = example
 
@@ -20,16 +22,13 @@ const assetPhotos = [chiller, escalator, airHandler]
 <!-- Fleet MCP example: the assistant answers a repair-or-replace question on a laptop and a phone. -->
 <div class="mt-20 flex flex-col gap-10">
   <div class="flex max-w-[720px] flex-col items-start gap-4">
-    <span class="bg-steel rounded-full px-3 py-1 text-[13px] font-medium text-black">
-      {mcp.badge}
-    </span>
     <h3 class="text-display-md text-cream">{example.title}</h3>
     <p class="text-fog text-base leading-[1.65] text-pretty">{example.description}</p>
   </div>
 
-  <div class="relative lg:pe-[200px] lg:pb-16" aria-hidden="true">
+  <div class="relative lg:pe-[200px] lg:pb-40" aria-hidden="true">
     <!-- Laptop -->
-    <div class="max-w-[860px]">
+    <div class="relative max-w-[860px]">
       <div class="border-hairline rounded-t-[22px] border border-b-0 bg-black p-3 shadow-2xl sm:p-3.5">
         <div class="flex overflow-hidden rounded-lg bg-white text-black">
           <div class="bg-cream border-hairline-light text-slate-ink hidden w-[170px] shrink-0 flex-col gap-2.5 border-e px-3.5 py-[18px] text-xs md:flex">
@@ -57,7 +56,7 @@ const assetPhotos = [chiller, escalator, airHandler]
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
                 <Sparkles class="text-navy size-[18px]" stroke-width={1.5} />
-                {mcp.assistant}
+                {assistant}
               </span>
               <span class="bg-cream border-hairline-light flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium">
                 <span class="bg-status-high size-2 rounded-full"></span>
@@ -120,50 +119,67 @@ const assetPhotos = [chiller, escalator, airHandler]
         </div>
       </div>
       <div class="bg-status-open -mx-4 h-[18px] rounded-b-[22px] sm:-mx-10 sm:h-[22px]"></div>
-    </div>
-
-    <!-- Phone, overlapping the laptop's end edge where there is room. -->
-    <div class="border-hairline absolute end-0 bottom-0 hidden w-[230px] rounded-[42px] border bg-black p-2.5 shadow-2xl lg:block">
-      <div class="relative flex min-h-[490px] flex-col gap-2.5 overflow-hidden rounded-[33px] bg-white px-3.5 pt-10 pb-3.5 text-black">
-        <span class="absolute start-1/2 top-2.5 h-[22px] w-20 -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2"></span>
-        <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
-          <Sparkles class="text-navy size-4" stroke-width={1.5} />
-          {mcp.assistant}
-        </span>
-        <p class="bg-navy text-cream max-w-[85%] self-end rounded-[16px_16px_4px_16px] px-3 py-2 text-xs leading-[1.4]">
-          {phone.question}
-        </p>
-        <p class="text-slate-ink flex items-center gap-2 font-mono text-[10px]">
-          <Image
-            src={chiller}
-            alt=""
-            width={60}
-            height={60}
-            class="border-hairline-light size-[30px] shrink-0 rounded-md border bg-white object-cover"
-          />
-          {phone.source}
-        </p>
-        <div class="bg-cream border-hairline-light flex flex-col gap-2 rounded-[14px] border p-3">
-          <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
-            {phone.repairsLabel}
-            <span class="text-[15px] font-medium text-black">{phone.repairsValue}</span>
-          </p>
-          <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
-            {phone.quoteLabel}
-            <span class="text-[15px] font-medium text-black">{phone.quoteValue}</span>
-          </p>
-          <span class="bg-cream-deep h-1.5 overflow-hidden rounded-full">
-            <span class="bg-status-high block h-full" style={`width: ${phone.progress}%`}></span>
+      <!-- Phone, tilted in 3D and overlapping the laptop's end edge where there is room. -->
+      <div class="phone-3d absolute start-[calc(100%-95px)] top-[150px] hidden w-[230px] rounded-[42px] border border-status-open bg-black p-2.5 lg:block">
+        <div class="relative flex min-h-[490px] flex-col gap-2.5 overflow-hidden rounded-[33px] bg-white px-3.5 pt-10 pb-3.5 text-black">
+          <span class="absolute start-1/2 top-2.5 h-[22px] w-20 -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2"></span>
+          <span class="text-slate-ink flex items-center gap-2 text-[13px] font-medium">
+            <Sparkles class="text-navy size-4" stroke-width={1.5} />
+            {assistant}
           </span>
-          <p class="text-slate-ink text-[11px]">{phone.progressNote}</p>
-        </div>
-        <div class="bg-navy flex flex-col items-start gap-2 rounded-[14px] p-3">
-          <span class="bg-status-high rounded-full px-2.5 py-0.5 text-[11px] font-medium text-black">
-            {phone.recommendation}
-          </span>
-          <p class="text-cream text-xs leading-[1.45]">{phone.reason}</p>
+          <p class="bg-navy text-cream max-w-[85%] self-end rounded-[16px_16px_4px_16px] px-3 py-2 text-xs leading-[1.4]">
+            {phone.question}
+          </p>
+          <p class="text-slate-ink flex items-center gap-2 font-mono text-[10px]">
+            <Image
+              src={chiller}
+              alt=""
+              width={60}
+              height={60}
+              class="border-hairline-light size-[30px] shrink-0 rounded-md border bg-white object-cover"
+            />
+            {phone.source}
+          </p>
+          <div class="bg-cream border-hairline-light flex flex-col gap-2 rounded-[14px] border p-3">
+            <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
+              {phone.repairsLabel}
+              <span class="text-[15px] font-medium text-black">{phone.repairsValue}</span>
+            </p>
+            <p class="text-slate-ink flex items-baseline justify-between gap-2 text-xs">
+              {phone.quoteLabel}
+              <span class="text-[15px] font-medium text-black">{phone.quoteValue}</span>
+            </p>
+            <span class="bg-cream-deep h-1.5 overflow-hidden rounded-full">
+              <span class="bg-status-high block h-full" style={`width: ${phone.progress}%`}></span>
+            </span>
+            <p class="text-slate-ink text-[11px]">{phone.progressNote}</p>
+          </div>
+          <div class="bg-navy flex flex-col items-start gap-2 rounded-[14px] p-3">
+            <span class="bg-status-high rounded-full px-2.5 py-0.5 text-[11px] font-medium text-black">
+              {phone.recommendation}
+            </span>
+            <p class="text-cream text-xs leading-[1.45]">{phone.reason}</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  /* The phone from the email graphic: tilted, with a stepped edge for depth. */
+  .phone-3d {
+    transform: rotateX(24deg) rotateY(-14deg) rotateZ(24deg) scale(1.1);
+    transform-origin: 50% 50%;
+    box-shadow:
+      1px 1px 0 var(--color-status-open),
+      2px 3px 0 var(--color-steel-soft),
+      4px 5px 0 var(--color-steel),
+      5px 7px 0 var(--color-slate-ink),
+      30px 50px 60px rgb(0 0 0 / 0.55);
+  }
+
+  :global([dir='rtl']) .phone-3d {
+    transform: rotateX(24deg) rotateY(14deg) rotateZ(-24deg) scale(1.1);
+  }
+</style>

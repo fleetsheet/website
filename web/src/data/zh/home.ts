@@ -96,8 +96,6 @@ export const unifiedModel = {
 }
 
 export const mcp = {
-  badge: '新功能 · Fleet MCP',
-  assistant: '您的 AI 助手',
   connected: '已连接 Fleet',
   repairReplace: {
     title: '该换的设备，别再花钱修',

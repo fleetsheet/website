@@ -108,8 +108,6 @@ export const unifiedModel = {
 }
 
 export const mcp = {
-  badge: 'Nouveau · Fleet MCP',
-  assistant: 'Votre assistant IA',
   connected: 'Connecté à Fleet',
   repairReplace: {
     title: 'Arrêtez de payer pour réparer ce qu’il faut remplacer',

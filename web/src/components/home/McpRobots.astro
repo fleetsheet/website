@@ -12,7 +12,9 @@ import Sparkles from '@lucide/astro/icons/sparkles'
 import { Image } from 'astro:assets'
 
 const locale = getLocale(Astro.url)
-const { mcp } = getContent(locale).home
+const { mcp, aiAgents } = getContent(locale).home
+// Same assistant name as the chat in the AI agents section.
+const assistant = aiAgents.chat.assistant
 const example = mcp.robots
 
 // Photos follow the order of the rows: floor scrubber, security robot, delivery robot.
@@ -33,7 +35,7 @@ const robotPhotos = [floorScrubber, securityRobot, deliveryRobot]
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-slate-ink flex items-center gap-2.5 text-base font-medium sm:text-[19px]">
             <Sparkles class="text-navy size-6" stroke-width={1.5} />
-            {mcp.assistant}
+            {assistant}
           </span>
           <span class="bg-cream border-hairline-light flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
             <span class="bg-status-high size-2 rounded-full"></span>
