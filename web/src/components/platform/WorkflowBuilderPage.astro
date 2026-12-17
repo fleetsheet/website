@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Badge from '@/components/ui/Badge.astro'
 import Button from '@/components/ui/Button.astro'
 import Container from '@/components/ui/Container.astro'
@@ -215,6 +216,8 @@ const benefitIcons = [Layers, Zap, ChartColumn]
     ))}
   </ul>
 </PageSection>
+
+<McpSection page="workflowBuilder" />
 
 <CtaBanner
   title={cta.title}

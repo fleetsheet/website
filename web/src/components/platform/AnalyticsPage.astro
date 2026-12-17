@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Button from '@/components/ui/Button.astro'
 import CheckList from '@/components/ui/CheckList.astro'
 import Container from '@/components/ui/Container.astro'
@@ -146,6 +147,8 @@ const extraIcons = { ai: Sparkles, plug: Plug, workflow: Workflow }
     ))}
   </ul>
 </PageSection>
+
+<McpSection page={page === 'analytics' ? 'analyticsReporting' : 'auditTracking'} />
 
 <CtaBanner
   title={cta.title}

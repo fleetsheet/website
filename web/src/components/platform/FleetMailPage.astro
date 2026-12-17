@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Button from '@/components/ui/Button.astro'
 import Container from '@/components/ui/Container.astro'
 import CtaBanner from '@/components/ui/CtaBanner.astro'
@@ -87,6 +88,8 @@ const connectIcons = [Users, Eye, Timer]
 </PageSection>
 
 <IndustriesIntegrate industries={industries} integrate={integrate} />
+
+<McpSection page="fleetMail" />
 
 <CtaBanner
   title={cta.title}

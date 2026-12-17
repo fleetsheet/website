@@ -1,4 +1,5 @@
 ---
+import McpSection from '@/components/mcp/McpSection.astro'
 import Badge from '@/components/ui/Badge.astro'
 import Button from '@/components/ui/Button.astro'
 import Container from '@/components/ui/Container.astro'
@@ -153,6 +154,8 @@ const heroVisual = capabilities.tabs[0].visual
 </section>
 
 <IndustriesIntegrate industries={industries} integrate={integrate} />
+
+<McpSection page="preventiveMaintenance" />
 
 <CtaBanner
   title={cta.title}

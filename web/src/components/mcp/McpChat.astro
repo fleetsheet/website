@@ -1,0 +1,57 @@
+---
+import Check from '@lucide/astro/icons/check'
+import Sparkles from '@lucide/astro/icons/sparkles'
+
+type Props = {
+  assistant: string
+  connected: string
+  question: string
+  source: string
+  answer: string
+  size?: 'sm' | 'lg'
+}
+
+const { assistant, connected, question, source, answer, size = 'lg' } = Astro.props
+const large = size === 'lg'
+---
+
+<!-- The top of an assistant conversation: who is answering, the question, the Fleet lookup and the reply. -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+  <span
+    class:list={[
+      'text-slate-ink flex items-center gap-2.5 font-medium',
+      large ? 'text-base sm:text-[19px]' : 'text-[13px]',
+    ]}
+  >
+    <Sparkles class:list={['text-navy', large ? 'size-6' : 'size-[18px]']} stroke-width={1.5} />
+    {assistant}
+  </span>
+  <span
+    class:list={[
+      'bg-cream border-hairline-light flex items-center gap-2 rounded-full border px-3 py-1.5 font-medium',
+      large ? 'text-xs' : 'text-[11px]',
+    ]}
+  >
+    <span class="bg-status-high size-2 rounded-full"></span>
+    {connected}
+  </span>
+</div>
+<p
+  class:list={[
+    'bg-navy text-cream self-end leading-[1.4]',
+    large
+      ? 'max-w-[640px] rounded-[22px_22px_6px_22px] px-5 py-4 text-base sm:px-6 sm:text-xl'
+      : 'max-w-[85%] rounded-[18px_18px_4px_18px] px-5 py-3.5 text-[15px]',
+  ]}
+>
+  {question}
+</p>
+<p
+  class:list={['text-slate-ink flex items-center gap-2.5 font-mono', large ? 'text-sm' : 'text-xs']}
+>
+  <Check class:list={['shrink-0', large ? 'size-5' : 'size-[15px]']} stroke-width={1.5} />
+  {source}
+</p>
+<p class:list={['leading-[1.45]', large ? 'text-base sm:text-xl' : 'max-w-[540px] text-[15px]']}>
+  {answer}
+</p>
