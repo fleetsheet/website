@@ -93,7 +93,7 @@ Con el capital riesgo para PropTech todavía en circulación (2200 millones de U
 
 Fleet sustituye las hojas de cálculo, las aplicaciones de servicio independientes y los proveedores aislados por un único flujo de trabajo en la nube. Mantiene cada inmueble al día, cada equipo alineado y cada activo optimizado.
 
-_(Fuente:_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf?utm_source=chatgpt.com)_,_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/?utm_source=chatgpt.com)_,_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech?utm_source=chatgpt.com)_)_
+_(Fuente:_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf)_,_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/)_,_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech)_)_
 
 ---
 

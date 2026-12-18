@@ -4934,7 +4934,7 @@ export const industries: Record<IndustryPageId, CategoryPageContent> = {
           visual: {
             kind: 'asset',
             title: '租户档案',
-            name: '14 层 · Northwind Ltd',
+            name: '14 层 · 办公租户',
             location: 'Tower B',
             status: '已入驻',
             facts: [

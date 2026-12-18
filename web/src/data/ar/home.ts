@@ -32,7 +32,7 @@ export const video = {
 }
 
 export const showcase = {
-  greeting: 'مرحبًا، John S.',
+  greeting: 'مرحبًا بعودتك',
   scope: 'المحفظة · 14 موقعًا',
   filters: ['كل المناطق', 'آخر 30 يومًا'],
   stats: [

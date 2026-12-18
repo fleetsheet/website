@@ -5556,7 +5556,7 @@ export const industries: Record<IndustryPageId, CategoryPageContent> = {
           visual: {
             kind: 'asset',
             title: 'Fiche locataire',
-            name: 'Niveau 14 · Northwind Ltd',
+            name: 'Niveau 14 · Locataire de bureaux',
             location: 'Tower B',
             status: 'Occupé',
             facts: [

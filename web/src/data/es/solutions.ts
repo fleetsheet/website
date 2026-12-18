@@ -5574,7 +5574,7 @@ export const industries: Record<IndustryPageId, CategoryPageContent> = {
           visual: {
             kind: 'asset',
             title: 'Ficha del inquilino',
-            name: 'Planta 14 · Northwind Ltd',
+            name: 'Planta 14 · Inquilino de oficinas',
             location: 'Torre B',
             status: 'Ocupada',
             facts: [

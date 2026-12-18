@@ -93,7 +93,7 @@ PropTech 风险投资仍在持续涌入（全球交易额达 22 亿美元），�
 
 Fleet 以一套基于云端的工作流，取代电子表格、独立的服务应用和各自为政的供应商。它让每处物业按计划运转、每个团队步调一致、每项资产都得到优化。
 
-_（来源：_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf?utm_source=chatgpt.com)_、_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/?utm_source=chatgpt.com)_、_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech?utm_source=chatgpt.com)_）_
+_（来源：_ [_EY_](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-cn/newsroom/2022/9/documents/ey-uli-gba-prop-tech-white-paper-en.pdf)_、_[_Facilities and Estates Management Live_](https://facilities-estates.co.uk/facilities-management-trends-2025/)_、_ [_jll.com_](https://www.jll.com/en-sea/insights/ai-and-the-evolution-of-proptech)_）_
 
 ---
 

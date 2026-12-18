@@ -531,7 +531,7 @@ export const webMobile = {
   },
   devices: {
     url: 'app.runfleet.com',
-    greeting: 'Willkommen, John S.',
+    greeting: 'Willkommen zurück',
     scope: 'Portfolio · 14 Standorte',
     stats: [
       { label: 'Offene Aufträge', value: '128' },

@@ -508,7 +508,7 @@ export const webMobile = {
   },
   devices: {
     url: 'app.runfleet.com',
-    greeting: 'مرحبًا، John S.',
+    greeting: 'مرحبًا بعودتك',
     scope: 'المحفظة · 14 موقعًا',
     stats: [
       { label: 'أوامر عمل مفتوحة', value: '128' },
